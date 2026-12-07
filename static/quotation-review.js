@@ -3,7 +3,18 @@
 const panel=document.createElement('section');panel.className='quotation-measurements';
 panel.innerHTML='<h3>Prepare your quotation request</h3><p id="quote-size"></p><label><input type="radio" name="quote-measurement" id="quote-measured"> I have checked these dimensions against my measurements.</label><label><input type="radio" name="quote-measurement" id="quote-survey"> Measurements still need checking — prepare a draft.</label><button id="quote-edit-size">Edit floor-plan dimensions</button><p class="muted">Unverified furniture sizes and missing supplier prices stay flagged for review. A draft is not a final priced quotation.</p>';
 $('quote').before(panel);$('quote').textContent='Check & prepare quotation request';$('export').textContent='Download quotation request';
-const hint=document.createElement('p');hint.className='muted';hint.textContent='Download the request file for your quotation bot or MOCOF team. Automatic delivery to the bot is not connected yet.';$('export').after(hint);
+const hint=document.createElement('p');hint.className='muted';hint.textContent='Continue to the quotation bot to upload your supplier Excel/PDF, calculate prices and review the quotation. The design request downloads separately; it is not automatically imported into the bot.';$('export').after(hint);
+const continueBot=document.createElement('button');continueBot.className='primary wide';continueBot.textContent='Continue to quotation bot →';$('export').before(continueBot);
+continueBot.onclick=async()=>{
+// Open synchronously from the click to avoid popup blocking after validation.
+const next=window.open('about:blank','_blank');if(next)next.opener=null;
+continueBot.disabled=true;
+try{const quote=await readiness();const payload={schema_version:1,project_id:project.id||null,project_name:project.name,design_version:project.version,room:project.room,reference:project.reference,...quote};
+const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='mocof-renovation-handoff.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+const target='https://mocof-ai-quotation-converter-2siq.vercel.app/';if(next)next.location.replace(target);else{const link=document.createElement('a');link.href=target;link.target='_blank';link.rel='noopener';link.textContent='Open quotation bot';$('quote-result').append(link);}
+const message=document.createElement('p');message.textContent='Your design request was downloaded. In the quotation bot, upload the supplier Excel/PDF to calculate prices, then review the results against this design. Sample products and missing prices require supplier matching.';$('quote-result').append(message);
+}catch(error){if(next)next.close();notify(error.message);}finally{continueBot.disabled=false;}
+};
 function choose(confirmed){project.room.confirmed=confirmed;changed();$('quote-result').innerHTML='<p>Measurement status updated. Click Check & prepare quotation request.</p>';}
 $('quote-measured').onchange=()=>choose(true);$('quote-survey').onchange=()=>choose(false);
 $('quote-edit-size').onclick=()=>{showStep(0);$('rw').focus();};
