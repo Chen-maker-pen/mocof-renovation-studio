@@ -193,3 +193,5 @@ document.addEventListener('studio-placement-drop',e=>placeAt(e.detail));
 document.addEventListener('studio-selection-target',e=>{selectedSurface=e.detail;selected=null;draw();});
 document.addEventListener('studio-furniture-selected',()=>{selectedSurface=null;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){pendingPlacement=null;selectedSurface=null;if(renderer)renderer.domElement.style.cursor='grab';draw();}});
+
+export { furniture };
