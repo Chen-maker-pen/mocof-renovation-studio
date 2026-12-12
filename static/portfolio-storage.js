@@ -15,7 +15,7 @@ window.fetch=async(input,options={})=>{
  }catch(error){return reply({error:'Could not save in this browser. Download the editable JSON plan to keep a copy.'},400);}
 };
 document.addEventListener('DOMContentLoaded',()=>{
- const pdf=document.querySelector('.pdf-import');if(pdf){pdf.querySelector('label.upload')?.remove();pdf.querySelector('label')?.remove();pdf.querySelector('p').textContent='Hosted demo: upload PNG/JPG/WebP. PDF conversion is available with Poppler in the local Python app.';}
- const ai=document.getElementById('ai-status');if(ai)ai.textContent='Live AI requests are disabled in this public portfolio demo. The Python source includes the optional AI proposal endpoint.';
+ const pdf=document.querySelector('.pdf-import');if(pdf){pdf.querySelector('label.upload')?.remove();pdf.querySelector('label')?.remove();pdf.querySelector('p').textContent='Upload a PNG, JPG or WebP image of your floor plan. Have a PDF? Take a screenshot of the plan page and upload that.';}
+ const ai=document.getElementById('ai-status');if(ai)ai.textContent='AI layout suggestions are not enabled on this website yet. Our designers can propose layouts after your site measurement.';
 });
 })();

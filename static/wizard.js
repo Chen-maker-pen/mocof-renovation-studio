@@ -25,7 +25,7 @@ wizard.innerHTML = `<nav class="step-progress" aria-label="Project steps">${stag
 workspace.before(wizard);
 const welcome=document.createElement('section');
 welcome.className='welcome-hero';
-welcome.innerHTML='<div class="hero-copy"><p class="hero-eyebrow">PORTFOLIO PROJECT · CHIT NAING</p><h1>Your home.<br>Your possibilities.</h1><p class="hero-description">Bring your space to life. Explore designs, choose your furniture and make every detail your own.</p><button id="begin-design">Start my renovation <span>↗</span></button><a href="https://www.mocof.com.my" target="_blank" rel="noopener">Explore MOCOF</a></div><div class="hero-bottom"><span>LIVE WITH SURPRISE</span><button id="hero-scroll" aria-label="Continue to floor plan">Discover your space ↓</button></div>';
+welcome.innerHTML='<div class="hero-copy"><p class="hero-eyebrow">INTERIOR DESIGN &amp; RENOVATION · KUALA LUMPUR &amp; KLANG VALLEY</p><h1>Your home.<br>Your possibilities.</h1><p class="hero-description">Renovations for condos, landed homes and offices. Free site measurement, 3D design before work starts and an itemised quotation in RM.</p><button id="begin-design">Start my renovation <span>↗</span></button><a href="#enquire" data-enquire>Get a free quote</a></div><div class="hero-bottom"><span>LIVE WITH SURPRISE</span><button id="hero-scroll" aria-label="Continue to floor plan">Discover your space ↓</button></div>';
 wizard.before(welcome);
 document.body.classList.add('welcome-mode');
 function beginDesign(){document.body.classList.remove('welcome-mode');wizard.scrollIntoView({behavior:'smooth',block:'start'});}
