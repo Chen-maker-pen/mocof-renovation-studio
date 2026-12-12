@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-MY"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy notice · MOCOF Renovation Studio</title><meta name="description" content="How we collect, use and protect your personal data under Malaysia's Personal Data Protection Act 2010.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://mocof-renovation-studio.vercel.app/privacy.html">
+<style>
+body{margin:0;font-family:'Avenir Next',Avenir,'Helvetica Neue',Arial,sans-serif;background:#f5f3ef;color:#242321;line-height:1.7}
+header{background:#242321;padding:22px 7vw}header a{color:#fff;text-decoration:none;font-size:22px;letter-spacing:4px;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:56px 24px 80px}h1{font-weight:400;font-size:38px;letter-spacing:-1px;margin:0 0 6px}h2{font-size:20px;margin:34px 0 8px;font-weight:600}
+p,li{color:#4a453f}a{color:#8a5d3c}.muted{color:#7a736a;font-size:14px}
+</style></head><body>
+<header><a href="/" data-biz="name">MOCOF</a></header>
+<main>
+<h1>Privacy notice</h1><p class="muted">Personal Data Protection Act 2010 (PDPA) · Last updated December 2026</p>
+<p>This notice explains how <strong data-biz="legal">MOCOF</strong> ("we", "us") handles personal data you give us through this website, in line with Malaysia's Personal Data Protection Act 2010.</p>
+<h2>What we collect</h2>
+<ul><li>Contact details you enter in an enquiry: name, mobile number, email and property location.</li><li>Project information: property type, work needed, budget, timeline, notes, cost estimates and any design you choose to send us.</li><li>Basic technical data needed to run the website and prevent spam, such as your IP address at the time of an enquiry.</li></ul>
+<p>Projects you create in the design studio are saved only in your own browser. We do not receive them unless you send a design with an enquiry.</p>
+<h2>Why we use it</h2>
+<ul><li>To reply to your enquiry, arrange a site measurement and prepare a quotation.</li><li>To manage your renovation project if you appoint us.</li><li>To keep records required for accounting and legal purposes.</li></ul>
+<p>We do not sell your personal data. We will only send you marketing messages if you have agreed to receive them, and you can opt out at any time.</p>
+<h2>Who we share it with</h2>
+<p>Only with people who need it to serve you: our staff, and where relevant our designers, contractors and suppliers working on your project, and service providers that host our website, messaging and records. They must keep your data confidential.</p>
+<h2>How long we keep it</h2>
+<p>Enquiries that do not become projects are deleted within 24 months. Project records are kept for as long as needed for warranty, accounting and legal requirements.</p>
+<h2>Your choices and rights</h2>
+<p>Providing your details is voluntary, but we need your name and phone number to respond to an enquiry. You may ask to access or correct your personal data, or withdraw consent to further contact, by contacting us using the details below.</p>
+<h2>Contact</h2>
+<p id="privacy-contact">Please contact us through the enquiry form on our <a href="/#enquire">homepage</a>.</p>
+</main>
+<script src="business.js"></script>
+<script>
+const B=window.BUSINESS||{};document.querySelectorAll('[data-biz="name"]').forEach(n=>n.textContent=B.name||'MOCOF');document.querySelectorAll('[data-biz="legal"]').forEach(n=>n.textContent=B.legalName||B.name||'MOCOF');
+const parts=[B.email&&`Email: <a href="mailto:${B.email}">${B.email}</a>`,B.phone&&`Phone: ${B.phone}`,B.address&&`Address: ${B.address}`].filter(Boolean);if(parts.length)document.getElementById('privacy-contact').innerHTML=parts.join('<br>');
+</script>
+</body></html>

@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from catalog_labels import with_english_labels
+import enquiries
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / 'data'
@@ -36,6 +37,7 @@ def initialize():
         CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, data TEXT, version INTEGER);
         CREATE TABLE IF NOT EXISTS versions(project_id TEXT, version INTEGER, data TEXT,
           PRIMARY KEY(project_id, version));
+        CREATE TABLE IF NOT EXISTS enquiries(reference TEXT PRIMARY KEY, received_at TEXT, data TEXT);
         ''')
         files = [('products', 'yuanfang-products-live.csv'),
                  ('layouts', 'k20-room-layouts-225.csv'),
@@ -279,7 +281,26 @@ def import_pdf(data):
         return {'image': 'data:image/png;base64,' + base64.b64encode(result).decode(), 'page': page}
 
 
+def store_enquiry(record):
+    with connect() as db:
+        db.execute('INSERT INTO enquiries VALUES (?, ?, ?)',
+                   (record['reference'], record['received_at'], json.dumps(record, ensure_ascii=False)))
+
+
 class Handler(BaseHTTPRequestHandler):
+    def client_ip(self):
+        forwarded = self.headers.get('X-Forwarded-For', '')
+        return forwarded.split(',')[0].strip() or self.client_address[0]
+
+    def handle_enquiry(self, data):
+        try:
+            record = enquiries.submit(data, self.client_ip(), store_enquiry)
+        except enquiries.DeliveryUnavailable as error:
+            return self.respond({'error': str(error)}, 503)
+        except enquiries.EnquiryError as error:
+            return self.respond({'error': str(error)}, 400)
+        return self.respond({'status': 'received', 'reference': record['reference']}, 201)
+
     def respond(self, data, status=200, content_type='application/json'):
         body = json.dumps(data, ensure_ascii=False).encode() if content_type == 'application/json' and not isinstance(data, bytes) else data
         self.send_response(status)
@@ -309,7 +330,8 @@ class Handler(BaseHTTPRequestHandler):
         if not file.is_file():
             return self.respond({'error': 'File unavailable'}, 404)
         types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
-                 '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json'}
+                 '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json',
+                 '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.webmanifest': 'application/manifest+json'}
         self.respond(file.read_bytes(), content_type=types.get(file.suffix, 'application/octet-stream'))
 
     def do_POST(self):
@@ -317,8 +339,9 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get('Origin') not in (None, f'http://{self.headers.get("Host")}', f'https://{self.headers.get("Host")}'):
                 return self.respond({'error': 'Origin rejected'}, 403)
             length = int(self.headers.get('Content-Length', 0))
-            if not 0 < length <= 15_000_000:
-                raise ValueError('Request must be smaller than 15 MB.')
+            limit = 100_000 if urlsplit(self.path).path == '/api/enquiry' else 15_000_000
+            if not 0 < length <= limit:
+                raise ValueError('Request is empty or too large.')
             data = json.loads(self.rfile.read(length))
             path = urlsplit(self.path).path
             if path == '/api/import/pdf':
@@ -327,6 +350,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(propose_ai_edit(data))
             if path == '/api/quote':
                 return self.respond(validate(data))
+            if path == '/api/enquiry':
+                return self.handle_enquiry(data)
             if path != '/api/projects':
                 return self.respond({'error': 'Unknown endpoint'}, 404)
             validate(data)

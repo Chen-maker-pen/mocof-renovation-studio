@@ -20,6 +20,6 @@ const camera=new THREE.PerspectiveCamera(35,480/340,.1,200);camera.position.set(
 // Promote real product photographs. Keep schematic tools available in a separate drawer.
 const collected=document.querySelector('.collected-library');
 if(collected){collected.open=true;collected.querySelector('summary').textContent='Product collection · 625 catalog products';library.prepend(collected);}
-const samples=document.createElement('details');samples.className='sample-symbol-drawer';samples.innerHTML='<summary>Basic planning furniture · schematic models</summary>';libraryRoot.before(samples);samples.append(libraryRoot);
+const samples=document.createElement('details');samples.className='sample-symbol-drawer';samples.innerHTML='<summary>Basic planning furniture · schematic models</summary>';const libraryRoot=document.querySelector('.planning-library');if(libraryRoot){libraryRoot.before(samples);samples.append(libraryRoot);}
 const heading=document.createElement('div');heading.className='product-library-heading';heading.innerHTML='<small>MOCOF MATERIAL & FURNITURE LIBRARY</small><h3>Choose your products</h3><p>Browse product images, search names or model codes, and place fixed-size items in your design. Catalog images are references; 3D items use schematic geometry.</p>';library.prepend(heading);
 $('collection').value='products';limit=24;renderCatalog();

@@ -15,9 +15,9 @@ class handler(Handler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == '/api/health':
-            return self.respond({'status': 'ok', 'edition': 'portfolio', 'project_storage': 'visitor_browser'})
+            return self.respond({'status': 'ok', 'edition': 'public', 'enquiries': 'webhook' if os.environ.get('LEAD_WEBHOOK_URL') else 'whatsapp-only', 'project_storage': 'visitor_browser'})
         if path == '/api/projects':
-            return self.respond({'error': 'Demo projects are saved in your browser.'}, 400)
+            return self.respond({'error': 'Projects are saved in your browser.'}, 400)
         if path != '/api/catalog':
             return self.respond({'error': 'Unknown API endpoint'}, 404)
         return super().do_GET()
@@ -25,7 +25,9 @@ class handler(Handler):
     def do_POST(self):
         path = urlsplit(self.path).path
         if path == '/api/ai/edit':
-            return self.respond({'error': 'Live AI is disabled in this public demo. Optional AI integration is included in the Python source.'}, 403)
+            return self.respond({'error': 'AI layout suggestions are not enabled on this website.'}, 403)
+        if path == '/api/enquiry':
+            return super().do_POST()
         if path != '/api/quote':
-            return self.respond({'error': 'This feature is available in the local Python app. Demo projects save in your browser.'}, 400)
+            return self.respond({'error': 'This feature is not available on the website. Projects are saved in your browser.'}, 400)
         return super().do_POST()
