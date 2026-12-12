@@ -4,6 +4,22 @@
 
 A business website and online design studio for an interior design and renovation company in Kuala Lumpur and the Klang Valley. Customers can browse services, starting prices in RM, completed projects and FAQs, estimate their budget, plan their layout in 2D/3D, and send an enquiry that reaches the team by WhatsApp and webhook.
 
+## Screenshots
+
+![Homepage](docs/screenshots/homepage.png)
+
+| Starting prices in RM | Cost estimator |
+| --- | --- |
+| ![Packages](docs/screenshots/packages.png) | ![Cost estimator](docs/screenshots/estimate.png) |
+
+| Design studio · 2D plan | Design studio · 3D view |
+| --- | --- |
+| ![2D plan](docs/screenshots/design-studio-2d.png) | ![3D view](docs/screenshots/design-studio-3d.png) |
+
+| Project gallery | Quote request | Mobile |
+| --- | --- | --- |
+| ![Projects](docs/screenshots/our-work.png) | ![Enquiry form](docs/screenshots/enquire.png) | ![Mobile](docs/screenshots/mobile.png) |
+
 ## Before going live
 
 1. **Company details:** edit `static/business.js`: legal name, SSM number, CIDB grade, WhatsApp number, phone, email, address, social links, service areas. Empty fields are hidden, so nothing fake is shown.
@@ -38,11 +54,21 @@ A business website and online design studio for an interior design and renovatio
 - Per-visitor browser project saving on the hosted site; SQLite version storage when running locally.
 - Optional Python AI editing endpoint with proposal review, geometry validation and fixed-size safeguards. **Live AI is disabled on the hosted site.**
 
-## Stack
+## Tech stack
 
-Vanilla JavaScript · SVG · Three.js · Python standard library · SQLite · Vercel Python Functions
+| Layer | Technology |
+| --- | --- |
+| Frontend | Vanilla JavaScript (no framework or build step), HTML5, CSS3 |
+| 2D floor plans | SVG editor with metre-based geometry, undo/redo, measurements |
+| 3D studio | [Three.js](https://threejs.org) with OrbitControls (vendored in `static/vendor`) |
+| Backend / API | Python 3.12 standard library (`http.server`), no third-party packages |
+| Data | SQLite locally; product catalog from CSV/JSON in `data/`; customer projects in browser `localStorage` |
+| Enquiries | `/api/enquiry` with validation and rate limiting → JSON webhook (Google Sheets, Make, Zapier, Slack) + WhatsApp click-to-chat |
+| Hosting | Vercel (static site from `static/` + Python serverless function `api/index.py`) |
+| SEO | Meta and Open Graph tags, schema.org `HomeAndConstructionBusiness` and `FAQPage` JSON-LD, sitemap, robots.txt |
+| Testing | Python `unittest`, Node test scripts, Playwright for browser checks |
 
-The frontend and 3D viewer share one metre-based project model. The backend validates room boundaries, opening overlap and furniture sizes. Quotations remain review flags and structured item data; no supplier prices are invented.
+The frontend and 3D viewer share one metre-based project model. The backend validates room boundaries, opening overlap and furniture sizes. Quotation requests carry structured item data and review flags; final prices come from the team after site measurement.
 
 ## Run locally
 
